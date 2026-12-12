@@ -21,7 +21,7 @@ Everything is read-only. The server never calls `mutate`, and `run_gaql` refuses
 
 1. Download `google-ads-mcp-<version>.mcpb` from the [latest release](https://github.com/ashray2002/google-ads-mcp/releases/latest).
 2. Open it with Claude Desktop (or drag it onto Settings → Extensions).
-3. Fill in your OAuth client ID and secret, refresh token, developer token and, if you use one, your manager account ID. Secrets are kept in your OS keychain.
+3. Fill in your OAuth client ID and secret and refresh token, plus your manager account ID if you use one. The developer token field is optional. Secrets are kept in your OS keychain.
 
 The bundle runs the same server over stdio on your own machine, so there's no Worker to deploy and no `MCP_AUTH_TOKEN` to set. It's also listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/) as `io.github.ashray2002/google-ads-mcp`.
 
@@ -37,7 +37,7 @@ To run it locally without the bundle: `npm install && npm run stdio`, with the `
    | `GOOGLE_ADS_CLIENT_ID` | OAuth client ID from your Google Cloud project |
    | `GOOGLE_ADS_CLIENT_SECRET` | OAuth client secret |
    | `GOOGLE_ADS_REFRESH_TOKEN` | Refresh token with the `https://www.googleapis.com/auth/adwords` scope |
-   | `GOOGLE_ADS_DEVELOPER_TOKEN` | Developer token from your manager account's API Center |
+   | `GOOGLE_ADS_DEVELOPER_TOKEN` | Optional. Google [retired developer tokens on 9 September 2026](https://developers.google.com/google-ads/api/docs/api-policy/access-levels); API access is now set per Google Cloud project. Set it only if your setup still uses one. |
    | `GOOGLE_ADS_LOGIN_CUSTOMER_ID` | Optional: manager (MCC) account ID to act through |
    | `MCP_AUTH_TOKEN` | A long random string you generate, e.g. `openssl rand -hex 32`. Clients must send it. |
 

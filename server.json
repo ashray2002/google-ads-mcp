@@ -3,7 +3,7 @@
   "name": "io.github.ashray2002/google-ads-mcp",
   "title": "Google Ads (read-only)",
   "description": "Read-only Google Ads: spend, budgets, campaign performance and GAQL queries.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "repository": {
     "url": "https://github.com/ashray2002/google-ads-mcp",
     "source": "github"
@@ -12,7 +12,7 @@
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/ashray2002/google-ads-mcp/releases/download/v0.1.0/google-ads-mcp-0.1.0.mcpb",
+      "identifier": "https://github.com/ashray2002/google-ads-mcp/releases/download/v0.1.1/google-ads-mcp-0.1.1.mcpb",
       "fileSha256": "0000000000000000000000000000000000000000000000000000000000000000",
       "transport": {
         "type": "stdio"

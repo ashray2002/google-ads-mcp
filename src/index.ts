@@ -6,7 +6,8 @@ export interface Env {
   GOOGLE_ADS_CLIENT_ID: string;
   GOOGLE_ADS_CLIENT_SECRET: string;
   GOOGLE_ADS_REFRESH_TOKEN: string;
-  GOOGLE_ADS_DEVELOPER_TOKEN: string;
+  /** Optional: Google retired developer tokens on 9 Sep 2026; set it only if your setup still uses one. */
+  GOOGLE_ADS_DEVELOPER_TOKEN?: string;
   GOOGLE_ADS_LOGIN_CUSTOMER_ID?: string;
   /** Clients must send `Authorization: Bearer <MCP_AUTH_TOKEN>`. Required. */
   MCP_AUTH_TOKEN: string;
@@ -14,7 +15,7 @@ export interface Env {
 
 export const SERVER_INFO = {
   name: "google-ads-mcp",
-  version: "0.1.0",
+  version: "0.1.1",
   instructions:
     "Read-only access to Google Ads. Call list_accounts if you don't know the customer ID. Prefer account_summary and campaign_performance; use run_gaql for anything else. Money in raw GAQL results is in micros.",
 };

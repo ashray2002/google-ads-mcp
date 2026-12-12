@@ -1,6 +1,6 @@
 {
   "name": "google-ads-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Read-only Google Ads MCP server for Cloudflare Workers. Lets Claude and other MCP clients query your Google Ads accounts.",
   "type": "module",

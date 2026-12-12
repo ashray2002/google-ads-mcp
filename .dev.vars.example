@@ -1,6 +1,7 @@
 GOOGLE_ADS_CLIENT_ID=xxxxxxxx.apps.googleusercontent.com
 GOOGLE_ADS_CLIENT_SECRET=GOCSPX-xxxxxxxxxxxxxxxx
 GOOGLE_ADS_REFRESH_TOKEN=1//0gxxxxxxxxxxxxxxxxxxxx
-GOOGLE_ADS_DEVELOPER_TOKEN=your_developer_token
+# Optional since Google retired developer tokens (9 Sep 2026):
+# GOOGLE_ADS_DEVELOPER_TOKEN=
 GOOGLE_ADS_LOGIN_CUSTOMER_ID=
 MCP_AUTH_TOKEN=a-long-random-string-you-generate

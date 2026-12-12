@@ -2,22 +2,36 @@
   "manifest_version": "0.3",
   "name": "google-ads-mcp",
   "display_name": "Google Ads (read-only)",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Ask Claude about your Google Ads accounts: spend, budgets, campaign performance and any read-only GAQL query.",
   "long_description": "A read-only Google Ads MCP server. It lists the accounts your credentials can see, summarises spend and budgets, reports per-campaign cost, clicks, conversions, CTR, CPC, CPA and ROAS, and runs read-only GAQL SELECT queries. It never changes anything in your accounts. Built on google-ads-edge, a fetch-only Google Ads REST client.",
-  "author": { "name": "ashray2002", "url": "https://github.com/ashray2002" },
-  "repository": { "type": "git", "url": "https://github.com/ashray2002/google-ads-mcp" },
+  "author": {
+    "name": "ashray2002",
+    "url": "https://github.com/ashray2002"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ashray2002/google-ads-mcp"
+  },
   "homepage": "https://github.com/ashray2002/google-ads-mcp",
   "documentation": "https://github.com/ashray2002/google-ads-mcp#readme",
   "support": "https://github.com/ashray2002/google-ads-mcp/issues",
   "license": "MIT",
-  "keywords": ["google-ads", "ppc", "advertising", "marketing", "gaql"],
+  "keywords": [
+    "google-ads",
+    "ppc",
+    "advertising",
+    "marketing",
+    "gaql"
+  ],
   "server": {
     "type": "node",
     "entry_point": "server/index.js",
     "mcp_config": {
       "command": "node",
-      "args": ["${__dirname}/server/index.js"],
+      "args": [
+        "${__dirname}/server/index.js"
+      ],
       "env": {
         "GOOGLE_ADS_CLIENT_ID": "${user_config.client_id}",
         "GOOGLE_ADS_CLIENT_SECRET": "${user_config.client_secret}",
@@ -28,17 +42,68 @@
     }
   },
   "tools": [
-    { "name": "list_accounts", "description": "List the Google Ads customer IDs your credentials can access." },
-    { "name": "account_summary", "description": "Currency, spend this month, daily spend for the last 7 days and daily budget of enabled campaigns." },
-    { "name": "campaign_performance", "description": "Per-campaign cost, clicks, impressions, conversions and value, with CTR, CPC, CPA and ROAS." },
-    { "name": "run_gaql", "description": "Run a read-only GAQL SELECT query, up to 1,000 rows." }
+    {
+      "name": "list_accounts",
+      "description": "List the Google Ads customer IDs your credentials can access."
+    },
+    {
+      "name": "account_summary",
+      "description": "Currency, spend this month, daily spend for the last 7 days and daily budget of enabled campaigns."
+    },
+    {
+      "name": "campaign_performance",
+      "description": "Per-campaign cost, clicks, impressions, conversions and value, with CTR, CPC, CPA and ROAS."
+    },
+    {
+      "name": "run_gaql",
+      "description": "Run a read-only GAQL SELECT query, up to 1,000 rows."
+    }
   ],
   "user_config": {
-    "client_id": { "type": "string", "title": "OAuth client ID", "description": "From your Google Cloud project's OAuth credentials.", "required": true },
-    "client_secret": { "type": "string", "title": "OAuth client secret", "description": "From the same OAuth client.", "required": true, "sensitive": true },
-    "refresh_token": { "type": "string", "title": "Refresh token", "description": "A refresh token with the https://www.googleapis.com/auth/adwords scope.", "required": true, "sensitive": true },
-    "developer_token": { "type": "string", "title": "Developer token", "description": "From your manager account's API Center.", "required": true, "sensitive": true },
-    "login_customer_id": { "type": "string", "title": "Manager account ID (optional)", "description": "Your MCC ID, if you reach client accounts through a manager account.", "required": false, "default": "" }
+    "client_id": {
+      "type": "string",
+      "title": "OAuth client ID",
+      "description": "From your Google Cloud project's OAuth credentials.",
+      "required": true
+    },
+    "client_secret": {
+      "type": "string",
+      "title": "OAuth client secret",
+      "description": "From the same OAuth client.",
+      "required": true,
+      "sensitive": true
+    },
+    "refresh_token": {
+      "type": "string",
+      "title": "Refresh token",
+      "description": "A refresh token with the https://www.googleapis.com/auth/adwords scope.",
+      "required": true,
+      "sensitive": true
+    },
+    "developer_token": {
+      "type": "string",
+      "title": "Developer token (optional)",
+      "description": "Only if your setup still uses one. Google retired developer tokens on 9 September 2026; API access is now set per Google Cloud project.",
+      "required": false,
+      "default": "",
+      "sensitive": true
+    },
+    "login_customer_id": {
+      "type": "string",
+      "title": "Manager account ID (optional)",
+      "description": "Your MCC ID, if you reach client accounts through a manager account.",
+      "required": false,
+      "default": ""
+    }
   },
-  "compatibility": { "platforms": ["darwin", "win32", "linux"], "runtimes": { "node": ">=20.0.0" } }
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=20.0.0"
+    }
+  }
 }

@@ -14,7 +14,7 @@ export interface StdioOptions {
   write?: (line: string) => void;
 }
 
-const REQUIRED = ["GOOGLE_ADS_CLIENT_ID", "GOOGLE_ADS_CLIENT_SECRET", "GOOGLE_ADS_REFRESH_TOKEN", "GOOGLE_ADS_DEVELOPER_TOKEN"];
+const REQUIRED = ["GOOGLE_ADS_CLIENT_ID", "GOOGLE_ADS_CLIENT_SECRET", "GOOGLE_ADS_REFRESH_TOKEN"];
 
 export async function runStdio(options: StdioOptions = {}): Promise<void> {
   const env = options.env ?? process.env;

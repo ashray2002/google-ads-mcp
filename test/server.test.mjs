@@ -232,3 +232,12 @@ test("the stdio entry point runs as a process", async () => {
   child.kill();
   assert.equal(res.result.tools.length, 4);
 });
+
+test("works without a developer token (Google retired them in Sep 2026) and omits the header", async () => {
+  const { GOOGLE_ADS_DEVELOPER_TOKEN, ...envNoToken } = ENV;
+  const { fetch, seen } = fakeGoogle(() => []);
+  const w = createWorker({ fetch });
+  const res = await (await mcp(w, call("list_accounts", {}), { env: envNoToken })).json();
+  assert.equal(res.result.structuredContent.count, 2);
+  assert.ok(seen.every((s) => !s.headers || !("developer-token" in s.headers)));
+});
