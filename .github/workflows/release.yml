@@ -33,9 +33,9 @@ jobs:
 
       - name: Build the MCP bundle
         run: |
-          node scripts/build-mcpb.mjs | tail -1 > build/out.json
-          echo "MCPB_FILE=$(jq -r .file build/out.json)" >> "$GITHUB_ENV"
-          echo "MCPB_SHA=$(jq -r .sha256 build/out.json)" >> "$GITHUB_ENV"
+          node scripts/build-mcpb.mjs | tail -1 > "$RUNNER_TEMP/out.json"
+          echo "MCPB_FILE=$(jq -r .file "$RUNNER_TEMP/out.json")" >> "$GITHUB_ENV"
+          echo "MCPB_SHA=$(jq -r .sha256 "$RUNNER_TEMP/out.json")" >> "$GITHUB_ENV"
 
       - name: Attach the bundle to the release
         env:
