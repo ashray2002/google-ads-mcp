@@ -1,0 +1,57 @@
+name: Release
+
+# Runs when a GitHub release is published (its tag must be v<package.json version>).
+# Builds the MCP bundle, attaches it to the release, then publishes the server
+# to the official MCP Registry as io.github.ashray2002/google-ads-mcp, using
+# GitHub's OIDC token (no secrets needed).
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+
+      - name: Check the tag matches package.json
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          test "$GITHUB_REF_NAME" = "v$VERSION" || { echo "Tag $GITHUB_REF_NAME does not match version $VERSION"; exit 1; }
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      - name: Build the MCP bundle
+        run: |
+          node scripts/build-mcpb.mjs | tail -1 > build/out.json
+          echo "MCPB_FILE=$(jq -r .file build/out.json)" >> "$GITHUB_ENV"
+          echo "MCPB_SHA=$(jq -r .sha256 build/out.json)" >> "$GITHUB_ENV"
+
+      - name: Attach the bundle to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$GITHUB_REF_NAME" "$MCPB_FILE" --clobber
+
+      - name: Fill in server.json
+        run: |
+          URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}/$(basename "$MCPB_FILE")"
+          jq --arg v "$VERSION" --arg url "$URL" --arg sha "$MCPB_SHA" \
+            '.version = $v | .packages[0].identifier = $url | .packages[0].fileSha256 = $sha' server.json > server.tmp
+          mv server.tmp server.json
+          cat server.json
+
+      - name: Publish to the MCP Registry
+        run: |
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish

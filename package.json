@@ -9,12 +9,17 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "npm run build && node --test test/server.test.mjs",
     "dev": "wrangler dev",
-    "deploy": "wrangler deploy"
+    "deploy": "wrangler deploy",
+    "bundle": "node scripts/build-mcpb.mjs",
+    "stdio": "npm run build && node dist/stdio.js"
   },
   "dependencies": {
     "google-ads-edge": "^0.1.0"
   },
   "devDependencies": {
+    "@anthropic-ai/mcpb": "^2.1.2",
+    "esbuild": "^0.28.2",
+    "miniflare": "^5.20261208.1",
     "typescript": "^5.9.0",
     "wrangler": "^4.0.0"
   },

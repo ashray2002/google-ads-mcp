@@ -40,7 +40,7 @@ const withReadableErrors = (list: Tool<ToolContext>[]): Tool<ToolContext>[] =>
     },
   }));
 
-const wrappedTools = withReadableErrors(tools);
+export const wrappedTools = withReadableErrors(tools);
 
 export function createWorker(options: { fetch?: FetchLike } = {}) {
   return {

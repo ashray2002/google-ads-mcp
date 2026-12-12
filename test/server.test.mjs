@@ -201,3 +201,34 @@ test("unknown tool is an invalid-params error", async () => {
   const res = await (await mcp(w, call("delete_everything", {}))).json();
   assert.equal(res.error.code, -32602);
 });
+
+test("stdio transport answers line by line, skips notifications, and uses the same tools", async () => {
+  const { Readable } = await import("node:stream");
+  const { runStdio } = await import("../dist/stdio.js");
+  const out = [];
+  const { fetch } = fakeGoogle(() => [{ campaign: { id: "1" } }, { campaign: { id: "2" } }]);
+  const lines = [
+    { jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-06-18" } },
+    { jsonrpc: "2.0", method: "notifications/initialized" },
+    { jsonrpc: "2.0", id: 2, method: "tools/list" },
+    call("run_gaql", { customer_id: "1234567890", query: "SELECT campaign.id FROM campaign" }),
+  ].map((m) => JSON.stringify(m) + "\n");
+  await runStdio({ env: ENV, fetch, input: Readable.from(lines), write: (l) => out.push(JSON.parse(l)) });
+  out.sort((a, b) => a.id - b.id);
+  assert.deepEqual(out.map((r) => r.id), [1, 2, 7]);
+  assert.equal(out[0].result.serverInfo.name, "google-ads-mcp");
+  assert.equal(out[1].result.tools.length, 4);
+  assert.equal(out[2].result.structuredContent.rowCount, 2);
+});
+
+test("the stdio entry point runs as a process", async () => {
+  const { spawn } = await import("node:child_process");
+  const child = spawn(process.execPath, ["dist/stdio.js"], { env: { ...ENV, PATH: process.env.PATH } });
+  let buf = "";
+  const first = new Promise((resolve) => child.stdout.on("data", (d) => { buf += d; if (buf.includes("\n")) resolve(JSON.parse(buf.split("\n")[0])); }));
+  child.stdin.write(JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }) + "\n");
+  const res = await first;
+  child.stdin.end();
+  child.kill();
+  assert.equal(res.result.tools.length, 4);
+});

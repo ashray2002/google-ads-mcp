@@ -1,6 +1,6 @@
 # google-ads-mcp
 
-A **read-only Google Ads MCP server** that runs on **Cloudflare Workers**. Connect it to Claude, Cursor or any MCP client and ask questions like "which campaigns had the worst CPA last week?" against your own Google Ads accounts.
+A **read-only Google Ads MCP server** that runs on **Cloudflare Workers**, or locally in Claude Desktop as a one-click bundle. Connect it to Claude, Cursor or any MCP client and ask questions like "which campaigns had the worst CPA last week?" against your own Google Ads accounts.
 
 It's built on [`google-ads-edge`](https://github.com/ashray2002/google-ads-edge), a fetch-only Google Ads client, because the usual Node clients need gRPC and can't run on Workers.
 
@@ -17,7 +17,17 @@ It's built on [`google-ads-edge`](https://github.com/ashray2002/google-ads-edge)
 
 Everything is read-only. The server never calls `mutate`, and `run_gaql` refuses anything that isn't a `SELECT`.
 
-## Deploy
+## Install in Claude Desktop (one click, runs locally)
+
+1. Download `google-ads-mcp-<version>.mcpb` from the [latest release](https://github.com/ashray2002/google-ads-mcp/releases/latest).
+2. Open it with Claude Desktop (or drag it onto Settings → Extensions).
+3. Fill in your OAuth client ID and secret, refresh token, developer token and, if you use one, your manager account ID. Secrets are kept in your OS keychain.
+
+The bundle runs the same server over stdio on your own machine, so there's no Worker to deploy and no `MCP_AUTH_TOKEN` to set. It's also listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/) as `io.github.ashray2002/google-ads-mcp`.
+
+To run it locally without the bundle: `npm install && npm run stdio`, with the `GOOGLE_ADS_*` variables below set in the environment.
+
+## Deploy to Cloudflare (remote, shared by your team)
 
 1. Click **Deploy to Cloudflare** above, or clone the repo and run `npx wrangler deploy`.
 2. Set these secrets (`npx wrangler secret put NAME`, or in the Cloudflare dashboard under the Worker's Settings, then Variables and Secrets):
@@ -76,6 +86,7 @@ cp .dev.vars.example .dev.vars   # fill in your values
 npm run dev                      # local server at http://localhost:8787/mcp
 npm test                         # unit tests with mocked Google responses
 node test/workerd-smoke.mjs      # runs the bundled Worker inside workerd
+npm run bundle                   # builds the .mcpb bundle into build/
 ```
 
 ## Roadmap
